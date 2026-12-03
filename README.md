@@ -1,33 +1,36 @@
-# CSE420 Image Processing Project
+# CSE420 Individual Image Processing Project
 
-## Pneumonia Classification from Chest X-ray Images
+## Pneumonia Classification Using Chest X-ray Images
 
-This project compares two image-processing conditions for a binary chest X-ray classification task:
+This individual experiment compares an original-image baseline with three image-processing techniques from the CSE420 course outline:
 
-1. Original chest X-ray images.
-2. Chest X-ray images processed with the **Prewitt edge detector**.
+1. **Mean (average) filter** — 3 × 3
+2. **Sobel edge detection** — 3 × 3 horizontal and vertical kernels
+3. **Laplacian filter** — 3 × 3
 
-Both experiments use DenseNet121 with the same starting weights, dataset splits, image size, batch size, optimizer, learning rate, and evaluation method. The test set is kept for final evaluation.
+The following six techniques are excluded as instructed: Contrast Stretching, Gamma Correction, Difference of Gaussians, Gaussian Filter, Histogram Equalization, and High-Boost Filter.
 
-## Main submission
+## Main notebook
 
-Open **[CSE420_Moin_Uddin_Chisty_2210238.ipynb](CSE420_Moin_Uddin_Chisty_2210238.ipynb)** in Google Colab and run the cells from top to bottom.
+Open [CSE420_Moin_Uddin_Chisty_2210238.ipynb](CSE420_Moin_Uddin_Chisty_2210238.ipynb) in Google Colab and run all cells from top to bottom.
 
 The notebook includes:
-- Dataset folder checks and image counts
-- Sample image inspection and simple intensity analysis
-- Prewitt edge detection with the two 3 × 3 kernels
-- Original and processed image comparison
-- Controlled DenseNet121 training
+- Dataset folder validation, image counts, and class distribution
+- Sample X-ray inspection and basic image statistics
+- Individual implementation of all three filters
+- Original-versus-filtered image visual comparison
+- Four controlled DenseNet121 experiments: Original, Mean, Sobel, and Laplacian
 - Accuracy, precision, sensitivity, specificity, F1-score, and ROC-AUC
-- Training curves, confusion matrices, ROC curves, and prediction examples
-- Saved models, plots, and metric files
+- Confusion matrices, ROC curves, and metric comparison
+- Automatic saving of model weights, metrics, plots, and experiment summary
 
-## Dataset folders
+## Dataset
 
-Place the dataset folder named `chest_xray` in Google Drive under `MyDrive`, or beside the notebook.
+The dataset is in the supplied Google Drive folder:
 
-The folder structure must be:
+https://drive.google.com/drive/folders/1VoxXPjuY4_-DguIHA6urRPuWTh7w5lvc
+
+The expected structure is:
 
 ```text
 chest_xray/
@@ -42,14 +45,18 @@ chest_xray/
     PNEUMONIA/
 ```
 
-The notebook checks for all six class folders before training.
+In Colab, mount Google Drive and set `DATA_DIR` in Section 3 to the folder that contains `train`, `val`, and `test`. If the shared folder is not visible under MyDrive, add a Google Drive shortcut to MyDrive first.
 
-## Requirements
+## Experimental controls
 
-Google Colab with a GPU runtime is recommended. For a local environment, install the packages listed in `requirements.txt`.
+All four conditions use the same dataset partitions, image size (224 × 224), DenseNet121 architecture, copied starting weights, batch size (16), Adam optimizer, learning rate (0.0001), loss function, epoch limit, early-stopping rule, and test metrics. The test set is used only for final evaluation.
 
 ## Results
 
-The notebook saves its output files in `CSE420_Pneumonia_Results`. Results are created only after the notebook is run. No accuracy or performance values are assumed in advance.
+The notebook saves outputs to `MyDrive/CSE420_Pneumonia_Results`. All scores and conclusions are generated after execution; this repository does not contain fabricated results.
 
-**Note:** This is an academic image-classification experiment. It is not a medical diagnosis system.
+## Individual evidence
+
+After a successful run, prepare the individual evidence PDF using the screenshots listed in [INDIVIDUAL_SUBMISSION_CHECKLIST.md](INDIVIDUAL_SUBMISSION_CHECKLIST.md).
+
+**Academic note:** This is a classroom image-classification experiment, not a medical diagnosis system.
